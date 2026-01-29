@@ -1,122 +1,145 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KL端口验证成功
-    作者：KL［有事直说］</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: "KaiTi", "STKaiti", serif;
-            background-color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .success-container {
-            width: 90%;
-            max-width: 550px;
-            padding: 45px 35px;
-            border: 2px solid #2c3e50;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            text-align: center;
-        }
-        .title {
-            font-size: 30px;
-            color: #2c3e50;
-            margin-bottom: 35px;
-            font-weight: bold;
-        }
-        .status-row {
-            font-size: 22px;
-            color: #34495e;
-            display: flex;
-            justify-content: space-between;
-            margin: 20px 0;
-            padding: 10px 0;
-            border-bottom: 1px dashed #bdc3c7;
-        }
-        .status-row span {
-            color: #27ae60;
-            font-weight: 600;
-        }
-        .join-btn {
-            margin-top: 40px;
-        }
-        .join-btn a {
-            display: inline-block;
-            padding: 12px 36px;
-            background-color: #27ae60;
-            color: #ffffff;
-            font-size: 20px;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: background-color 0.3s ease;
-        }
-        .join-btn a:hover {
-            background-color: #219653;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KL端口验证成功</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      /* 这里替换为你想要的二次元风格背景图路径 */
+      background: url('https://example.com/your-anime-background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: "Microsoft Yahei", sans-serif;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .header {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff66cc, 0 0 40px #ff66cc;
+      }
+
+      to {
+        text-shadow: 0 0 20px #fff, 0 0 30px #ff99cc, 0 0 40px #ff99cc, 0 0 50px #ff99cc, 0 0 60px #ff99cc;
+      }
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      /* 这里替换为你想要的头像图片路径 */
+      background: url('https://example.com/your-avatar.png') no-repeat center center;
+      background-size: cover;
+      margin-bottom: 15px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    }
+
+    .username {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: #ffccff;
+    }
+
+    .channel {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      color: #ccffff;
+    }
+
+    .success-tip {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .time-info {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 25px 0;
+      text-align: left;
+    }
+
+    .feature-list li {
+      margin: 8px 0;
+      padding: 5px 10px;
+      background-color: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+    }
+
+    .feature-list li img {
+      width: 30px;
+      height: 30px;
+      margin-right: 10px;
+      border-radius: 4px;
+    }
+  </style>
 </head>
+</ul>
+  <div class="success-tip"></div>
+  <div class="time-info">当前时间: <span id="currentTime"></span></div>
+
+  <script>
+    // 实时显示当前时间
+    function updateTime() {
+      const now = new Date();
+      const hours = now.getHours().toString().padStart(2, '0');
+      const minutes = now.getMinutes().toString().padStart(2, '0');
+      const seconds = now.getSeconds().toString().padStart(2, '0');
+      document.getElementById('currentTime').textContent = `${hours}:${minutes}:${seconds}`;
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+  </script>
 <body>
-    <div class="success-container">
-        <h1 class="title">KL端口验证成功</h1>
-        <div class="status-row">
-        
-            端口名称：<span>KL公益端口</span>
-        </div>
-        <div class="status-row">
-            作者：<span id="conn-status">KL［有事直说］</span>
-        </div>
-        <div class="status-row">
-            关于我们：<span id="conn-status">Q群1077889228 TG@XCNBVC66</span>
-        </div>
-        <div class="status-row">
-            服务器连接状态：<span id="conn-status">香港☁端：活跃</span>
-        </div>
-        <div class="status-row">
-            实时延迟：<span id="delay">25ms</span>
-        </div>
-        <div class="status-row">
-            链接时间：<span id="bj-time"></span>
-        </div>
-        <div class="join-btn">
-            <a href="https://t.me/XCNBVC66" target="_blank">加入我们［TG］</a>
-        </div>
-    </div>
-
-    <script>
-        // 实时延迟 20-30ms 随机更新
-        function updateDelay() {
-            const randomDelay = Math.floor(Math.random() * 11) + 20;
-            document.getElementById('delay').textContent = `${randomDelay}ms`;
-        }
-        setInterval(updateDelay, 1000);
-        updateDelay();
-
-        // 显示北京时间
-        function updateBeijingTime() {
-            const now = new Date();
-            const timeFormat = now.toLocaleString('zh-CN', {
-                timeZone: 'Asia/Shanghai',
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit'
-            });
-            document.getElementById('bj-time').textContent = timeFormat;
-        }
-        setInterval(updateBeijingTime, 1000);
-        updateBeijingTime();
-    </script>
+  <div class="header">KL端口验证成功</div>
+  <div class="avatar">支持游戏：和平</div>
+  <div class="username">KL端口</div>
+  <div class="channel">官方频道✈️:@XCNBVC66</div>
+  <ul class="feature-list">
+    <li>
+      <img src="https://example.com/game1-icon.png" alt="游戏1图标">
+      作者:KL［有事直说］
+    </li>
+    <li>
+      <img src="https://example.com/game2-icon.png" alt="游戏2图标">
+      支持项目：注入，直装，容器，文件
+    </li>
+    <li>
+      <img src="https://example.com/game3-icon.png" alt="游戏3图标">
+      和平精英:免白/全火🔥/半火🔥
+    </li>
+    <li>
+      <img src="https://example.com/game4-icon.png" alt="游戏4图标">
+      人生如戏，全靠演技
+      演戏战神，乱杀十年
+      
+    </li>
 </body>
-</html>
+
+      </html>
